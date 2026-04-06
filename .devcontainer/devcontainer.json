@@ -1,0 +1,42 @@
+{
+  "name": "Microchip FPGA & Baremetal",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "workspaceFolder": "/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "runArgs": [
+    "--hostname=Saturn",
+    "--mac-address=e8:97:44:78:48:b5",
+    "-e",
+    "DISPLAY=${localEnv:DISPLAY}"
+  ],
+  "updateRemoteUserUID": true,
+  "remoteUser": "vscode",
+  "mounts": [
+    "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind",
+    // Git identity and SSH credentials forwarded from host.
+    "source=${localEnv:HOME}/.gitconfig,target=/home/vscode/.gitconfig,type=bind,readonly",
+    "source=${localEnv:HOME}/.ssh,target=/home/vscode/.ssh,type=bind,readonly",
+    // SSH agent socket for passphrase-protected keys.
+    "source=${localEnv:SSH_AUTH_SOCK},target=/ssh-agent,type=bind",
+    // Microchip tooling.
+    "source=${localEnv:HOME}/Microchip/license,target=/usr/local/microchip/license,type=bind,readonly",
+    "source=${localEnv:HOME}/Microchip/vault,target=/usr/local/microchip/common/vault,type=bind"
+  ],
+  // Forward the SSH agent socket so git over SSH works with passphrase-protected keys.
+  "containerEnv": {
+    "SSH_AUTH_SOCK": "/ssh-agent"
+  },
+  // Mark /workspace as a git safe directory since it is bind-mounted from the host.
+  "postCreateCommand": "git config --global --add safe.directory /workspace",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cpptools-extension-pack",
+        "eamodio.gitlens"
+      ]
+    }
+  }
+}

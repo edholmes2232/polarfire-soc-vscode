@@ -1,0 +1,36 @@
+{
+    // File Associations
+    "files.associations": {
+        "*.tcl": "tcl",
+        "*.pdc": "tcl",
+        "*.sdc": "tcl",
+        "*.ld": "c",
+        "*.S": "arm",
+        "Makefile.*": "makefile"
+    },
+    // Hide build artifacts, Eclipse metadata, and FPGA metadata from explorer
+    "files.exclude": {
+        "**/.metadata/": true,
+        "**/LIM-Debug/": true,
+        "**/LIM-Debug (Custom Board)/": true,
+        "**/*.o": true,
+        "**/*.d": true
+    },
+    // Search exclusions
+    "search.exclude": {
+        "**/.metadata/": true,
+        "**/LIM-Debug/": true,
+        "**/LIM-Debug (Custom Board)/": true
+    },
+    // File watcher exclusions
+    "files.watcherExclude": {
+        "**/.metadata/**": true,
+        "**/LIM-Debug/**": true,
+        "**/LIM-Debug (Custom Board)/**": true
+    },
+    // C/C++ IntelliSense
+    "C_Cpp.default.compilerPath": "/usr/local/microchip/SoftConsole-v2022.2/riscv-unknown-elf-gcc/bin/riscv64-unknown-elf-gcc",
+    "C_Cpp.default.intelliSenseMode": "gcc-x64",
+    "C_Cpp.default.cStandard": "c11",
+    "C_Cpp.errorSquiggles": "enabled"
+}

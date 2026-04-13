@@ -3,13 +3,21 @@
   "build": {
     "dockerfile": "Dockerfile"
   },
-  "workspaceFolder": "/workspace",
-  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  // Let VS Code handle the workspace mount (defaults to /workspaces/<folder-name>).
   "runArgs": [
     "--hostname=Saturn",
     "--mac-address=e8:97:44:78:48:b5",
     "-e",
-    "DISPLAY=${localEnv:DISPLAY}"
+    "DISPLAY=${localEnv:DISPLAY}",
+    // Actel Embedded FP6b programmer (VID:PID 1514:200b).
+    // /dev/bus/usb lets OpenOCD enumerate the device; /dev/hidraw* is the node
+    // it actually opens. --privileged is required for usbfs access.
+    // Requires host udev rule: 99-actel-flashpro6.rules (MODE="0666").
+    "--privileged",
+    "--device=/dev/bus/usb",
+    "--device=/dev/hidraw0",
+    "--device=/dev/hidraw1",
+    "--device=/dev/hidraw2"
   ],
   "updateRemoteUserUID": true,
   "remoteUser": "vscode",
@@ -25,11 +33,19 @@
     "source=${localEnv:HOME}/Microchip/vault,target=/usr/local/microchip/common/vault,type=bind"
   ],
   // Forward the SSH agent socket so git over SSH works with passphrase-protected keys.
+  // Libero license and tool environment variables.
   "containerEnv": {
-    "SSH_AUTH_SOCK": "/ssh-agent"
+    "SSH_AUTH_SOCK": "/ssh-agent",
+    "LM_LICENSE_FILE": "1702@Saturn",
+    "SNPSLMD_LICENSE_FILE": "1702@Saturn",
+    "FPGENPROG": "/usr/local/microchip/Libero_SoC_2025.2/Libero_SoC/Designer/bin64/fpgenprog",
+    "LOCALE": "C"
   },
-  // Mark /workspace as a git safe directory since it is bind-mounted from the host.
-  "postCreateCommand": "git config --global --add safe.directory /workspace",
+  // Mark the workspace as a git safe directory since it is bind-mounted from the host.
+  // Use --system because ~/.gitconfig is bind-mounted read-only from the host.
+  "postCreateCommand": "sudo git config --system --add safe.directory $PWD",
+  // Start the FlexLM license daemon on every container start.
+  "postStartCommand": "bash .devcontainer/start-license-daemon.sh",
   "customizations": {
     "vscode": {
       "extensions": [

@@ -1,0 +1,145 @@
+{
+    "version": "2.0.0",
+    "inputs": [
+        {
+            "id": "config",
+            "type": "pickString",
+            "description": "Select build configuration",
+            "options": [
+                "LIM-Debug",
+                "LIM-Debug (Custom Board)"
+            ],
+            "default": "LIM-Debug"
+        }
+    ],
+    "tasks": [
+        {
+            "label": "Build",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "-j$(nproc)",
+                "all"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/mpfs-gpio-interrupt/${input:config}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": "$gcc",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Clean",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "clean"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/mpfs-gpio-interrupt/${input:config}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Rebuild (Clean + Build)",
+            "type": "shell",
+            "command": "make",
+            "args": [
+                "-j$(nproc)",
+                "clean",
+                "all"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/mpfs-gpio-interrupt/${input:config}"
+            },
+            "group": "build",
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "Launch OpenOCD Server",
+            "type": "shell",
+            "command": "${workspaceFolder}/.vscode/start_openocd.sh",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "Kill OpenOCD Server",
+            "type": "shell",
+            "command": "pkill -x openocd 2>/dev/null; sleep 0.5; echo 'OpenOCD stopped'",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "silent"
+            }
+        },
+        {
+            "label": "Launch Renode Server",
+            "type": "shell",
+            "command": "/usr/local/microchip/SoftConsole-v2022.2/renode/bin/Renode",
+            "args": [
+                "--disable-xwt",
+                "--port",
+                "3333",
+                "/usr/local/microchip/SoftConsole-v2022.2/renode/scripts/single-node/icicle-kit.resc"
+            ],
+            "dependsOn": "Kill Renode Server",
+            "isBackground": true,
+            "problemMatcher": {
+                "pattern": {
+                    "regexp": "^(.*)$",
+                    "file": 1
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "^Renode",
+                    "endsPattern": "GDB server with all CPUs started on port"
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "Kill Renode Server",
+            "type": "shell",
+            "command": "pkill -x Renode 2>/dev/null; sleep 0.5; echo 'Renode stopped'",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "silent"
+            }
+        },
+        {
+            "label": "Launch SoftConsole",
+            "type": "shell",
+            "command": "/usr/local/microchip/SoftConsole-v2022.2/softconsole.sh",
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "silent",
+                "panel": "dedicated",
+                "close": true
+            }
+        },
+        {
+            "label": "Launch Libero",
+            "type": "shell",
+            "command": "/usr/local/microchip/Libero_SoC_2025.2/Libero_SoC/Designer/bin/libero",
+            "isBackground": true,
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "silent",
+                "panel": "dedicated",
+                "close": true
+            }
+        }
+    ]
+}

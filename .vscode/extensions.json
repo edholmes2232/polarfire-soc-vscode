@@ -1,0 +1,15 @@
+{
+    "recommendations": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cpptools-extension-pack",
+        "webfreak.debug",
+        "ms-vscode.makefile-tools",
+        "github.copilot",
+        "github.copilot-chat",
+        "gruntfuggly.todo-tree",
+        "eamodio.gitlens"
+    ],
+    "unwantedRecommendations": [
+        "platformio.platformio-ide"
+    ]
+}

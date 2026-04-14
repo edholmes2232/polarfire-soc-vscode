@@ -5,12 +5,13 @@
             "name": "OpenOCD: Debug All Harts (Hardware)",
             "type": "gdb",
             "request": "attach",
-            "executable": "${workspaceFolder}/mpfs-gpio-interrupt/LIM-Debug/mpfs-gpio-interrupt.elf",
+            "executable": "${workspaceFolder}/build/latest.elf",
             "target": "localhost:3333",
             "remote": true,
+            "stopAtConnect": true,
             "showDevDebugOutput": false,
             "gdbpath": "/usr/local/microchip/SoftConsole-v2022.2/riscv-unknown-elf-gcc/bin/riscv64-unknown-elf-gdb",
-            "cwd": "${workspaceFolder}/mpfs-gpio-interrupt",
+            "cwd": "${workspaceFolder}",
             "preLaunchTask": "Launch OpenOCD Server",
             "postDebugTask": "Kill OpenOCD Server",
             "autorun": [
@@ -21,7 +22,8 @@
                 "monitor reset init",
                 "load",
                 "thread apply all set $pc=_start",
-                "break e51"
+                "break e51",
+                "continue"
             ],
             "valuesFormatting": "prettyPrinters"
         },
@@ -29,12 +31,13 @@
             "name": "OpenOCD: Attach All Harts (Hardware)",
             "type": "gdb",
             "request": "attach",
-            "executable": "${workspaceFolder}/mpfs-gpio-interrupt/LIM-Debug/mpfs-gpio-interrupt.elf",
+            "executable": "${workspaceFolder}/build/latest.elf",
             "target": "localhost:3333",
             "remote": true,
+            "stopAtConnect": true,
             "showDevDebugOutput": false,
             "gdbpath": "/usr/local/microchip/SoftConsole-v2022.2/riscv-unknown-elf-gcc/bin/riscv64-unknown-elf-gdb",
-            "cwd": "${workspaceFolder}/mpfs-gpio-interrupt",
+            "cwd": "${workspaceFolder}",
             "preLaunchTask": "Launch OpenOCD Server",
             "postDebugTask": "Kill OpenOCD Server",
             "autorun": [
@@ -49,12 +52,13 @@
             "name": "Renode: Debug All Harts (Emulation)",
             "type": "gdb",
             "request": "attach",
-            "executable": "${workspaceFolder}/mpfs-gpio-interrupt/LIM-Debug/mpfs-gpio-interrupt.elf",
+            "executable": "${workspaceFolder}/build/latest.elf",
             "target": "localhost:3333",
             "remote": true,
+            "stopAtConnect": true,
             "showDevDebugOutput": false,
             "gdbpath": "/usr/local/microchip/SoftConsole-v2022.2/riscv-unknown-elf-gcc/bin/riscv64-unknown-elf-gdb",
-            "cwd": "${workspaceFolder}/mpfs-gpio-interrupt",
+            "cwd": "${workspaceFolder}",
             "preLaunchTask": "Launch Renode Server",
             "postDebugTask": "Kill Renode Server",
             "autorun": [
@@ -65,8 +69,7 @@
                 "load",
                 "break e51",
                 "thread apply all set $pc=_start",
-                "monitor start",
-                "continue"
+                "monitor start"
             ],
             "valuesFormatting": "prettyPrinters"
         },
@@ -74,12 +77,13 @@
             "name": "OpenOCD: Debug Hart 0 (E51)",
             "type": "gdb",
             "request": "attach",
-            "executable": "${workspaceFolder}/mpfs-gpio-interrupt/LIM-Debug/mpfs-gpio-interrupt.elf",
+            "executable": "${workspaceFolder}/build/latest.elf",
             "target": "localhost:3333",
             "remote": true,
+            "stopAtConnect": true,
             "showDevDebugOutput": false,
             "gdbpath": "/usr/local/microchip/SoftConsole-v2022.2/riscv-unknown-elf-gcc/bin/riscv64-unknown-elf-gdb",
-            "cwd": "${workspaceFolder}/mpfs-gpio-interrupt",
+            "cwd": "${workspaceFolder}",
             "preLaunchTask": "Launch OpenOCD Server",
             "postDebugTask": "Kill OpenOCD Server",
             "autorun": [
@@ -90,8 +94,7 @@
                 "monitor reset init",
                 "load",
                 "thread 1",
-                "set $pc=_start",
-                "continue"
+                "set $pc=_start"
             ],
             "valuesFormatting": "prettyPrinters"
         },
@@ -99,12 +102,13 @@
             "name": "OpenOCD: Debug Hart 1 (U54_1)",
             "type": "gdb",
             "request": "attach",
-            "executable": "${workspaceFolder}/mpfs-gpio-interrupt/LIM-Debug/mpfs-gpio-interrupt.elf",
+            "executable": "${workspaceFolder}/build/latest.elf",
             "target": "localhost:3333",
             "remote": true,
+            "stopAtConnect": true,
             "showDevDebugOutput": false,
             "gdbpath": "/usr/local/microchip/SoftConsole-v2022.2/riscv-unknown-elf-gcc/bin/riscv64-unknown-elf-gdb",
-            "cwd": "${workspaceFolder}/mpfs-gpio-interrupt",
+            "cwd": "${workspaceFolder}",
             "preLaunchTask": "Launch OpenOCD Server",
             "postDebugTask": "Kill OpenOCD Server",
             "autorun": [
@@ -115,8 +119,7 @@
                 "monitor reset init",
                 "load",
                 "thread 2",
-                "set $pc=_start",
-                "continue"
+                "set $pc=_start"
             ],
             "valuesFormatting": "prettyPrinters"
         }

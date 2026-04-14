@@ -49,8 +49,8 @@
   "customizations": {
     "vscode": {
       "extensions": [
-        "ms-vscode.cpptools",
-        "ms-vscode.cpptools-extension-pack",
+        "llvm-vs-code-extensions.vscode-clangd",
+        "webfreak.debug",
         "eamodio.gitlens"
       ]
     }

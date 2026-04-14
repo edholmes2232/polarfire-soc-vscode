@@ -7,23 +7,36 @@
             "description": "Select build configuration",
             "options": [
                 "LIM-Debug",
-                "LIM-Debug (Custom Board)"
+                "LIM-Debug (Custom Board)",
+                "LIM-Release",
+                "eNVM-Scratchpad-Release",
+                "DDR-Release"
             ],
             "default": "LIM-Debug"
+        },
+        {
+            "id": "sc-build-config",
+            "type": "pickString",
+            "description": "Select SoftConsole build configuration (regex)",
+            "options": [
+                ".+/LIM-Debug",
+                ".+/LIM-Debug (Custom Board)",
+                ".+/LIM-Release",
+                ".+/eNVM-Scratchpad-Release",
+                ".+/DDR-Release",
+                ".+/.+"
+            ],
+            "default": ".+/LIM-Debug"
         }
     ],
     "tasks": [
         {
             "label": "Build",
             "type": "shell",
-            "command": "make",
+            "command": "${workspaceFolder}/.vscode/build.sh",
             "args": [
-                "-j$(nproc)",
-                "all"
+                "${input:config}"
             ],
-            "options": {
-                "cwd": "${workspaceFolder}/mpfs-gpio-interrupt/${input:config}"
-            },
             "group": {
                 "kind": "build",
                 "isDefault": true
@@ -37,29 +50,34 @@
         {
             "label": "Clean",
             "type": "shell",
-            "command": "make",
+            "command": "${workspaceFolder}/.vscode/build.sh",
             "args": [
+                "${input:config}",
                 "clean"
             ],
-            "options": {
-                "cwd": "${workspaceFolder}/mpfs-gpio-interrupt/${input:config}"
-            },
             "problemMatcher": []
         },
         {
             "label": "Rebuild (Clean + Build)",
             "type": "shell",
-            "command": "make",
+            "command": "${workspaceFolder}/.vscode/build.sh",
             "args": [
-                "-j$(nproc)",
+                "${input:config}",
                 "clean",
                 "all"
             ],
-            "options": {
-                "cwd": "${workspaceFolder}/mpfs-gpio-interrupt/${input:config}"
-            },
             "group": "build",
             "problemMatcher": "$gcc"
+        },
+        {
+            "label": "Generate compile_commands.json",
+            "type": "shell",
+            "command": "${workspaceFolder}/.vscode/build.sh",
+            "args": [
+                "${input:config}",
+                "bear"
+            ],
+            "problemMatcher": []
         },
         {
             "label": "Launch OpenOCD Server",
@@ -118,9 +136,39 @@
             }
         },
         {
+            "label": "Create SoftConsole Workspace",
+            "type": "shell",
+            "command": "${workspaceFolder}/.vscode/setup_eclipse_workspace.sh",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Build via SoftConsole (Headless)",
+            "type": "shell",
+            "command": "${workspaceFolder}/.vscode/setup_eclipse_workspace.sh",
+            "args": [
+                "--build",
+                "${input:sc-build-config}"
+            ],
+            "group": "build",
+            "problemMatcher": "$gcc",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
             "label": "Launch SoftConsole",
             "type": "shell",
             "command": "/usr/local/microchip/SoftConsole-v2022.2/softconsole.sh",
+            "args": [
+                "-data",
+                "${workspaceFolder}/softconsole-workspace"
+            ],
+            "dependsOn": "Create SoftConsole Workspace",
             "isBackground": true,
             "problemMatcher": [],
             "presentation": {

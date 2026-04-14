@@ -14,7 +14,11 @@
         "**/LIM-Debug/": true,
         "**/LIM-Debug (Custom Board)/": true,
         "**/*.o": true,
-        "**/*.d": true
+        "**/*.d": true,
+        "**/.project": true,
+        "**/.cproject": true,
+        "**/.settings/": true,
+        "**/*.launch": true
     },
     // Search exclusions
     "search.exclude": {
@@ -28,9 +32,10 @@
         "**/LIM-Debug/**": true,
         "**/LIM-Debug (Custom Board)/**": true
     },
-    // C/C++ IntelliSense
-    "C_Cpp.default.compilerPath": "/usr/local/microchip/SoftConsole-v2022.2/riscv-unknown-elf-gcc/bin/riscv64-unknown-elf-gcc",
-    "C_Cpp.default.intelliSenseMode": "gcc-x64",
-    "C_Cpp.default.cStandard": "c11",
-    "C_Cpp.errorSquiggles": "enabled"
+    // C/C++ IntelliSense (clangd)
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "clangd.arguments": [
+        "--background-index",
+        "--query-driver=/usr/local/microchip/SoftConsole-v2022.2/riscv-unknown-elf-gcc/bin/riscv64-unknown-elf-*"
+    ]
 }

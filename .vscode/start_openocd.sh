@@ -1,6 +1,6 @@
 #!/bin/bash
 # Start OpenOCD and wait for GDB port to be ready.
-# Used as a preLaunchTask — exits 0 once OpenOCD is accepting GDB connections.
+# Used as a preLaunchTask. Exits 0 once port 3333 accepts connections.
 
 set -e
 
@@ -44,7 +44,7 @@ for i in $(seq 1 $TIMEOUT); do
     fi
     # Try an actual TCP connection, not just checking /proc/net/tcp
     if (echo "" | timeout 2 bash -c "cat > /dev/tcp/localhost/$GDB_PORT" 2>/dev/null); then
-        echo "OpenOCD ready — GDB port $GDB_PORT accepting connections (PID $OPENOCD_PID)"
+        echo "OpenOCD ready on port $GDB_PORT (PID $OPENOCD_PID)"
         tail -5 /tmp/openocd.log
         exit 0
     fi

@@ -27,8 +27,6 @@ RUN groupadd --gid ${USER_GID} ${USERNAME} || true \
     && chmod 0440 /etc/sudoers.d/${USERNAME}
 
 # Copy the SoftConsole installation directory into the Libero image.
-# Note: Adjust "/usr/local/microchip/SoftConsole-v2022.2" to match the 
-# exact installation path used inside your SoftConsole Docker image.
 COPY --from=softconsole_source /usr/local/microchip /usr/local/microchip
 
 ENV PATH="/usr/local/microchip/SoftConsole-v2022.2/riscv-unknown-elf-gcc/bin:${PATH}"
@@ -39,7 +37,7 @@ ENV PATH="/usr/local/microchip/Libero_SoC_2025.2/Libero_SoC/Designer/bin:\
 /usr/local/microchip/Libero_SoC_2025.2/Libero_SoC/Synplify_Pro/bin:\
 /usr/local/microchip/Libero_SoC_2025.2/Libero_SoC/ModelSim_Pro/linuxacoem:\
 ${PATH}"
-ENV SC_INSTALL_DIR=/usr/local/microchip/SoftConsole-v2022.2-RISC-V-747
+ENV SC_INSTALL_DIR=/usr/local/microchip/SoftConsole-v2022.2
 ENV LD_LIBRARY_PATH="/usr/lib/i386-linux-gnu"
 ENV HOME=/home/${USERNAME}
 USER ${USERNAME}

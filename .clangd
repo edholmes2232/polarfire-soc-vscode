@@ -1,6 +1,6 @@
-# clangd configuration for RISC-V cross-compilation with SoftConsole toolchain.
-# clangd uses compile_commands.json for per-file flags; this file handles
-# global overrides for GCC-specific flags that clangd doesn't understand.
+# clangd config for RISC-V cross-compilation with the SoftConsole toolchain.
+# Strips GCC flags that clang doesn't understand. Per-file flags come from
+# compile_commands.json.
 
 CompileFlags:
   Add:

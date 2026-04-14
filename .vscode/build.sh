@@ -1,6 +1,6 @@
 #!/bin/bash
-# Generic build script — auto-detects the project directory (containing .project)
-# and runs make in the specified build configuration.
+# Auto-detects the project directory (containing .project) and runs make
+# for the given build configuration.
 #
 # Usage: build.sh <CONFIG> [make-targets...]
 #   e.g. build.sh LIM-Debug           (defaults to: all)
@@ -53,7 +53,7 @@ echo ""
 
 cd "$BUILD_DIR"
 
-# Handle bear mode — clean + build to capture compile_commands.json
+# bear mode: clean + build to capture compile_commands.json
 if [ "${1:-}" = "bear" ]; then
     echo "Cleaning before bear capture (bear needs a real build to intercept)..."
     make clean 2>/dev/null || true

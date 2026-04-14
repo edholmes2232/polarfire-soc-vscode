@@ -13,17 +13,17 @@ Dev container for building and debugging PolarFire SoC (MPFS) bare-metal project
 ## Getting started
 
 1. Clone this repo (or use it as a GitHub template).
-2. Drop your SoftConsole project folder into the repo root. This is the folder that contains `.project` and `.cproject`.
+2. Drop your SoftConsole project folder into the repo root (should contain `.cproject` and `.project` files)
 3. Open in VS Code, reopen in the dev container when prompted.
 4. `Ctrl+Shift+B` to build. Pick a config when asked (LIM-Debug, LIM-Release, etc).
 5. Run "Generate compile_commands.json" task once so clangd picks up your includes.
 6. F5 to debug.
 
-The build system finds your project automatically by looking for `.project`, so nothing is hardcoded.
+The build system finds your project by looking for `.project`.
 
 ## Tasks
 
-All accessible via `Ctrl+Shift+P` > "Tasks: Run Task":
+`F1` > "Tasks: Run Task":
 
 - Build                          -- compile the selected config (`Ctrl+Shift+B`)
 - Clean                          -- clean the selected config
@@ -54,31 +54,31 @@ OpenOCD configs automatically start/stop the server. FlashPro6 must be connected
 
 ## clangd
 
-Code navigation uses clangd, not Microsoft C/C++ IntelliSense. Run "Generate compile_commands.json" after your first build (or after switching configs) so clangd knows your include paths.
+Uses clangd, not Microsoft C/C++ IntelliSense. Run "Generate compile_commands.json" after your first build or after switching configs.
 
-The `.clangd` file at the repo root remaps GCC-specific flags that clang doesn't understand.
+`.clangd` at the repo root strips GCC flags that clang doesn't understand.
 
 ## SoftConsole
 
-The project stays compatible with SoftConsole. "Launch SoftConsole" will create the workspace and open the GUI with the project ready. You can also use "Build via SoftConsole (Headless)" to build without opening the GUI.
+The project stays compatible with SoftConsole. "Launch SoftConsole" creates the workspace and opens the GUI. "Build via SoftConsole (Headless)" builds without the GUI.
 
-The `softconsole-workspace/` directory is gitignored and ephemeral.
+The `softconsole-workspace/` directory is ignored by git.
 
 ## Hidden files
 
-Eclipse project files (`.project`, `.cproject`, `.settings/`, `*.launch`) are hidden from the VS Code explorer to reduce clutter. They're still on disk and SoftConsole uses them normally. To see them, toggle `files.exclude` in `.vscode/settings.json`.
+Eclipse project files (`.project`, `.cproject`, `.settings/`, `*.launch`) are hidden from the VS Code explorer. They're still on disk. To unhide, edit `files.exclude` in `.vscode/settings.json`.
 
 ## File layout
 
 ```
-.clangd                       # clangd flag remapping for RISC-V cross-compilation
+.clangd                       # strips GCC flags clang doesn't understand
 .devcontainer/                # container definition (Dockerfile, devcontainer.json)
 .vscode/
-  build.sh                    # generic build wrapper (auto-detects project dir)
-  setup_eclipse_workspace.sh  # creates softconsole-workspace/ and imports project
-  start_openocd.sh            # OpenOCD launcher with USB/hidraw fixups
+  build.sh                    # build wrapper (auto-detects project dir)
+  setup_eclipse_workspace.sh  # creates softconsole-workspace/, imports project
+  start_openocd.sh            # starts OpenOCD, fixes hidraw device nodes
   tasks.json                  # all build/debug/tool tasks
   launch.json                 # GDB debug configurations
-  settings.json               # editor, clangd, and file visibility settings
+  settings.json               # editor, clangd, file visibility
 <your-project>/               # SoftConsole project (.project, .cproject, src/, ...)
 ```

@@ -1,6 +1,10 @@
-# PolarFire SoC VS Code Template
+# Polar SoC VSCode Template Project
 
-Dev container for building and debugging PolarFire SoC (MPFS) bare-metal projects in VS Code. Includes the SoftConsole 2022.2 toolchain, Libero 2025.2, OpenOCD, Renode, and clangd.
+Dev container for building and debugging Microchip PolarFire SoC (MPFS) bare-metal projects in VS Code. Drop in any existing SoftConsole project and get clangd, GDB hardware debugging via OpenOCD + FlashPro6, Renode emulation, and Libero SoC FPGA design, all without installing the RISC-V toolchain on the host.
+
+Replaces the SoftConsole (Eclipse) workflow while keeping full compatibility with it.
+
+Built on [SoftConsole-Docker](https://github.com/edholmes2232/SoftConsole-Docker) and [Libero-Docker](https://github.com/edholmes2232/Libero-Docker).
 
 ## Prerequisites
 
@@ -82,3 +86,8 @@ Eclipse project files (`.project`, `.cproject`, `.settings/`, `*.launch`) are hi
   settings.json               # editor, clangd, file visibility
 <your-project>/               # SoftConsole project (.project, .cproject, src/, ...)
 ```
+
+# TODO
+- Fix Renode emulation (mono not installed in container)
+- Add `Launch MSS` convenience task
+
